@@ -6,7 +6,7 @@ Custom WordPress theme for JohnAbeln.com (author site: books, poems, stories, bl
 
 ## Build
 
-Vite builds one entry, `scripts/app.js` (which imports `src/app.less`), to the two files WordPress enqueues in `includes/try-enqueue.php`: `dist/scripts/app.js` and `dist/styles/app.css`. `dist/` is the deployed artifact; source edits do nothing until it is rebuilt.
+Vite builds one entry, `scripts/app.js` (which imports `src/app.less`), to the two files WordPress enqueues in `includes/try-enqueue.php`: `dist/scripts/app.js` and `dist/styles/app.css`. Locally, source edits do nothing until `dist/` is rebuilt; on deploy, CI rebuilds it (see Deploy).
 
 - `npm run build`: one-off production build.
 - `npm run dev`: `vite build --watch`, rebuilds `dist/` on change. There is no Vite dev server/HMR integration with WordPress; refresh the browser.
@@ -28,7 +28,7 @@ There is no local WordPress: `wp-config.php` points at the remote hosted databas
 
 Every push to `main` deploys to GoDaddy Managed WordPress via `.github/workflows/deploy.yml` (also runnable by hand from the Actions tab). It uses GoDaddy's `gd-wordpress-deployer` action: rsync over SSH, changed files only. **Pushing to `main` changes the live site.**
 
-- `dist/` is deployed as committed: run `npm run build` and commit `dist/` before pushing JS/LESS changes.
+- CI runs `npm ci && npm run build` and deploys that output, so the live JS/CSS always match the source on `main`. The committed `dist/` is only what a local WordPress serves; rebuild and commit it when convenient, but a stale copy cannot reach the site. A build failure stops the deploy.
 - Only runtime files ship (`*.php`, `style.css`, `screenshot.png`, `dist`, `images`, `includes`, `partials`, `taxonomies`, `types`); a new top-level runtime folder must be added to the `cp` list in the workflow.
 - Files are staged under `deploy/johns-theme/` and deployed into `wp-content/themes`, because the action's ignore list skips a top-level `index.php`. For the same reason `cleanup_deleted_files` must stay `'no'` (it would delete other themes), so a file deleted from the repo stays on the server until removed by hand. Leftover `includes/*.php`, `types/*.php` or `taxonomies/*.php` files there are still auto-included by `functions.php`.
 - The deploy key is the `PRIVATE_KEY` repository secret; the SSH host is the `*.ssh.myftpupload.com` name, not the public domain.

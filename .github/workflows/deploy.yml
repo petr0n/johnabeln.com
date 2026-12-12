@@ -17,7 +17,16 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      # Ship only what WordPress needs; dist/ is committed, so there is no build step.
+      # Build dist/ from source so a forgotten local build can never ship stale JS/CSS.
+      # The committed dist/ is only for running the theme locally.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      # Ship only what WordPress needs.
       # A new top-level runtime folder must be added to this list.
       #
       # Files are staged one level down (deploy/johns-theme/) and deployed into
