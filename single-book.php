@@ -16,8 +16,8 @@
 						<div class="book-genre"><span class="brown">Genre:</span> <?php echo $genre; ?></div>
 					</div>
 					<div class="book-desc composition-body"><?php 
-						// echo the_field('home_page_snippet');
-						echo the_field('book_page_content'); ?>
+						// the_field('home_page_snippet');
+						the_field('book_page_content'); ?>
 					</div>
 				</div>
 			</div>
@@ -37,18 +37,3 @@
 		</div>
 	</div>
 </section>
-<?php 
-$ctr = 1;
-if (get_field('page_sections')) :
-	while(has_sub_field('page_sections')) :
-		$section_class = $ctr == 1 ? 'first' : '';
-		$params = array(
-			'ctr' => $ctr,
-			'section_class' => $section_class);
-		try_get_template_part('partials', get_row_layout(), true, $params);
-		$ctr++;
-	endwhile;
-endif;
-
-?>
-

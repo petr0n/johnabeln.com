@@ -19,17 +19,7 @@ query_posts( $args ); ?>
 			</div>
 		</div>
 	</section><?php 
-	$ctr = 1;
-	if (get_field('page_sections')) :
-		while(has_sub_field('page_sections')) :
-			$section_class = $ctr == 1 ? 'first' : '';
-			$params = array(
-				'ctr' => $ctr,
-				'section_class' => $section_class);
-			try_get_template_part('partials', get_row_layout(), true, $params);
-			$ctr++;
-		endwhile;
-	endif; ?>
+	try_render_sections(); ?>
 	<section class="book-rows row">
 		<div class="col-md-8"><?php 
 		if( have_posts() ):
@@ -54,8 +44,8 @@ query_posts( $args ); ?>
 									</div><?php 
 								endif; ?>
 								<div class="composition-body"><?php 
-									// echo the_field('home_page_snippet'); 
-									echo the_field('book_page_content');?>
+									// the_field('home_page_snippet'); 
+									the_field('book_page_content');?>
 								</div>
 							</article>
 							<figure>

@@ -19,17 +19,7 @@ query_posts( $args ); ?>
 			</div>
 		</div>
 	</section><?php 
-	$ctr = 1;
-	if (get_field('page_sections')) :
-		while(has_sub_field('page_sections')) :
-			$section_class = $ctr == 1 ? 'first' : '';
-			$params = array(
-				'ctr' => $ctr,
-				'section_class' => $section_class);
-			try_get_template_part('partials', get_row_layout(), true, $params);
-			$ctr++;
-		endwhile;
-	endif; ?>
+	try_render_sections(); ?>
 	<section class="book-rows"><?php 
 		if( have_posts() ):
 			while ( have_posts() ) : the_post(); 
@@ -50,11 +40,13 @@ query_posts( $args ); ?>
 										<div class="book-genre"><span class="brown">genre:</span>&nbsp;&nbsp;<?php echo $genre; ?></div>
 									</div><?php 
 								endif; 
-								echo the_field('home_page_snippet'); ?>
+								the_field('home_page_snippet'); ?>
 							</article>
+							<?php if ( get_field('front_cover_thumb') ) : ?>
 							<figure nvs-animation-delay="250" nvs-animation-type="fadeInUp">
 								<a href="<?php the_permalink(); ?>"><img src="<?php echo esc_url( get_field('front_cover_thumb') ); ?>" alt="<?php the_title_attribute(); ?>"></a>
 							</figure>
+							<?php endif; ?>
 						</div>
 						<div class="clearfix"></div>
 						<?php get_template_part('partials/color-bar'); ?>

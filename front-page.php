@@ -37,14 +37,14 @@ if (have_rows('content_sections')) :
 							<div class="col-lg-8">
 								<div class="book" nvs-animation-delay="500" nvs-animation-type="fadeInUp">
 									<h2 class="book-title"><a href="<?php echo get_permalink(); ?>"><?php the_title(); ?></a></h2>
-									<p class="book-subtitle"><?php echo the_field('sub_title'); ?></p>
+									<p class="book-subtitle"><?php the_field('sub_title'); ?></p>
 									<div class="book-meta">
 										<div class="book-series"><span class="brown">series:</span> <?php echo $series; ?></div>
 										&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
 										<div class="book-genre"><span class="brown">genre:</span> <?php echo $genre; ?></div>
 									</div>
 									<div class="book-desc composition-body">
-										<?php echo the_field('home_page_snippet'); ?>
+										<?php the_field('home_page_snippet'); ?>
 									</div>
 									<p class="pull-right"><a href="<?php echo get_permalink(); ?>">Read More</a></p>
 								</div>
