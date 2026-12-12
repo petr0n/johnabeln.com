@@ -51,7 +51,10 @@ function init() {
 
 
 	// mobile nav 
-	$('.nav-icon').on('click', function(){
+	$('.nav-icon').on('click keydown', function(e){
+		// Enter or Space when focused by keyboard
+		if (e.type === 'keydown' && e.which !== 13 && e.which !== 32) return;
+		e.preventDefault();
 		$(this).toggleClass('open');
 	});
 };

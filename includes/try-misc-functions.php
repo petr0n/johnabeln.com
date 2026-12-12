@@ -232,6 +232,18 @@ function try_create_zip( $files = array(), $destination = '', $overwrite = false
  */
 
 /**
+ * Name of a post's first term in a taxonomy, or '' if it has none
+ *
+ * @param int $post_id
+ * @param string $taxonomy
+ * @return string
+ */
+function try_first_term_name( $post_id, $taxonomy ) {
+	$terms = get_the_terms( $post_id, $taxonomy );
+	return ( $terms && ! is_wp_error( $terms ) ) ? $terms[0]->name : '';
+}
+
+/**
  * Debug tool - displays contents of any variable wrapped in pre tags
  *
  * @param $variable Variable you want to debug

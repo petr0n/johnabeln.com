@@ -13,14 +13,10 @@ function try_theme_setup() {
 	// Enable support for HTML5 markup.
 	add_theme_support( 'html5', array('comment-list', 'search-form', 'comment-form', 'gallery', 'caption') );
 
-	// Add default posts and comments RSS feed links to head
-	add_theme_support('automatic-feed-links');
 
 	// Enable admin to set custom background images in 'appearance > background'
 	// add_theme_support('custom-background');
 
-	// Add WYSIWYG editor stylesheet
-	add_editor_style('/dist/styles/editor.css');
 
 	// Register commonly used menus
 	register_nav_menus(array(

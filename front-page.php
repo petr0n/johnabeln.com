@@ -14,8 +14,8 @@ if (have_rows('content_sections')) :
 				// override $post
 				$post = $featured_book[0];
 				setup_postdata( $post ); 
-				$series = wp_get_post_terms($post->ID, 'series');
-				$genre = wp_get_post_terms($post->ID, 'genre'); ?>
+				$series = try_first_term_name($post->ID, 'series');
+				$genre = try_first_term_name($post->ID, 'genre'); ?>
 				<section id="featured-book" class="">
 					<div class="container">
 						<!-- <div class="row">
@@ -31,7 +31,7 @@ if (have_rows('content_sections')) :
 							</div>
 							<div class="col-lg-3">
 								<figure nvs-animation-delay="500" nvs-animation-type="fadeInUp">
-									<img src="<?php echo get_field('front_cover_thumb'); ?>" alt="<?php the_title(); ?>" class="">
+									<img src="<?php echo esc_url( get_field('front_cover_thumb') ); ?>" alt="<?php the_title_attribute(); ?>" class="">
 								</figure>
 							</div>
 							<div class="col-lg-8">
@@ -39,9 +39,9 @@ if (have_rows('content_sections')) :
 									<h2 class="book-title"><a href="<?php echo get_permalink(); ?>"><?php the_title(); ?></a></h2>
 									<p class="book-subtitle"><?php echo the_field('sub_title'); ?></p>
 									<div class="book-meta">
-										<div class="book-series"><span class="brown">series:</span> <?php echo $series[0]->name; ?></div>
+										<div class="book-series"><span class="brown">series:</span> <?php echo $series; ?></div>
 										&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-										<div class="book-genre"><span class="brown">genre:</span> <?php echo $genre[0]->name; ?></div>
+										<div class="book-genre"><span class="brown">genre:</span> <?php echo $genre; ?></div>
 									</div>
 									<div class="book-desc composition-body">
 										<?php echo the_field('home_page_snippet'); ?>
@@ -63,7 +63,7 @@ if (have_rows('content_sections')) :
 							<div class="section-title">
 								<h2 class="cream" nvs-animation-delay="250" nvs-animation-type="fadeInRight"><?php echo get_sub_field('section_title'); ?></h2>
 							</div>
-							<img src="<?php echo get_sub_field('section_image'); ?>" alt="<?php echo get_sub_field('section_title'); ?>" nvs-animation-delay="250" nvs-animation-type="fadeInLeftBig">
+							<img src="<?php echo esc_url( get_sub_field('section_image') ); ?>" alt="<?php echo esc_attr( get_sub_field('section_title') ); ?>" nvs-animation-delay="250" nvs-animation-type="fadeInLeftBig">
 							<div class="composition-body" nvs-animation-delay="250" nvs-animation-type="fadeInRight">
 								<?php echo get_sub_field('section_copy'); ?>
 							</div>

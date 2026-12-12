@@ -34,6 +34,7 @@ query_posts( $args ); ?>
 					<div class="hr">&nbsp;</div><?php 
 				endwhile; 
 			endif; 
+			the_posts_pagination();
 			wp_reset_query(); ?>
 		</div><?php 
 		try_get_sidebar(); ?>

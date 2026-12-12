@@ -9,7 +9,7 @@
 		</div>
 		<div class="mobile-nav-wrapper">
 			<div class="nav-wrapper">
-				<div class="nav-icon">
+				<div class="nav-icon" role="button" tabindex="0" aria-label="Menu">
 					<span></span>
 					<span></span>
 					<span></span>
@@ -26,6 +26,7 @@
 				'menu_id' => 'menu-main-nav'
 			)); ?>
 		</div>
+	</div>
 </nav> 
 <header class="header">
 	<div class="header-container container">

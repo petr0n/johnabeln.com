@@ -23,6 +23,9 @@ class TRY_Theme_Wrapper {
 	// Stores the base name of the template file; e.g. 'page' for 'page.php' etc.
 	static $base;
 
+	public $slug;
+	public $templates;
+
 	public function __construct($template = 'wrapper.php') {
 		$this->slug = basename($template, '.php');
 		$this->templates = array($template);

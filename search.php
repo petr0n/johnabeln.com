@@ -1,19 +1,27 @@
 <?php
-$tmp_search = new WP_Query('s=' . esc_html($_GET['s']) . '&show_posts=-1&posts_per_page=-1');
-$count = $tmp_search->post_count;
+global $wp_query;
+$count = $wp_query->found_posts;
+
+// Regex alternation of the search words, used to highlight matches
+$keys = implode( '|', array_map( function ( $key ) {
+	return preg_quote( $key, '/' );
+}, array_filter( explode( ' ', get_search_query( false ) ) ) ) );
 ?>
 
 <div class="container">
 	<section class="postFeed postFeed--search row" >
 		<div class="col-sm-12">
 			<h1 class="postFeed-feedTitle">
-				<?php echo $count; ?> Result<?php if($count != 1) { echo 's'; } ?> for "<?php echo esc_html($_GET['s']); ?>"
+				<?php echo $count; ?> Result<?php if($count != 1) { echo 's'; } ?> for "<?php the_search_query(); ?>"
 			</h1>
 			<ul class="postFeed-postList">
 				<?php if(have_posts()) : while(have_posts()) : the_post();
-					$keys = explode( " ", $s );
-					$title 	= preg_replace( '/('.implode('|', $keys) .')/iu', '<strong class="highlight">\0</strong>', get_the_title() );
-					$excerpt = preg_replace( '/('.implode('|', $keys) .')/iu', '<strong class="highlight">\0</strong>', get_the_excerpt() );
+					$title = get_the_title();
+					$excerpt = get_the_excerpt();
+					if ( $keys ) {
+						$title = preg_replace( '/(' . $keys . ')/iu', '<strong class="highlight">\\0</strong>', $title );
+						$excerpt = preg_replace( '/(' . $keys . ')/iu', '<strong class="highlight">\\0</strong>', $excerpt );
+					}
 				?>
 
 					<li class="postFeed-post" id="<?php the_ID(); ?>">

@@ -5,7 +5,7 @@
 			<div class="formatted">
 				<p>Looks like the page you're looking for isn't here anymore.</p>
 			</div>
-			<?php get_template_part('partials/search-form.php'); ?>
+			<?php get_search_form(); ?>
 		</section>
 	</div>
 </div>

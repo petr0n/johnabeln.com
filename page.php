@@ -37,14 +37,10 @@ endif;
 <?php
 if ( $post->post_parent == 7 ) : //if poetry page
 	$pagelist = get_pages("child_of=".$post->post_parent."&parent=".$post->post_parent."&sort_column=menu_order&sort_order=asc");
-	$pages = array();
-	foreach ($pagelist as $page) {
-		$pages[] += $page->ID;
-	}
-
+	$pages = wp_list_pluck($pagelist, 'ID');
 	$current = array_search($post->ID, $pages);
-	$prevID = $pages[$current-1];
-	$nextID = $pages[$current+1]; ?>
+	$prevID = isset($pages[$current-1]) ? $pages[$current-1] : 0;
+	$nextID = isset($pages[$current+1]) ? $pages[$current+1] : 0; ?>
 	
 	<div class="container">
 		<div class="row">
@@ -52,12 +48,12 @@ if ( $post->post_parent == 7 ) : //if poetry page
 				<div class="navigation"><?php 
 					if (!empty($prevID)) : ?>
 						<div class="prev">
-							<a href="<?php echo get_permalink($prevID); ?>" title="<?php echo get_the_title($prevID); ?>">Previous</a>
+							<a href="<?php echo get_permalink($prevID); ?>" title="<?php echo esc_attr( get_the_title($prevID) ); ?>">Previous</a>
 						</div><?php 
 					endif;
 					if (!empty($nextID)) : ?>
 						<div class="next">
-							<a href="<?php echo get_permalink($nextID); ?>" title="<?php echo get_the_title($nextID); ?>">Next</a>
+							<a href="<?php echo get_permalink($nextID); ?>" title="<?php echo esc_attr( get_the_title($nextID) ); ?>">Next</a>
 						</div><?php 
 					endif; ?>
 				</div>

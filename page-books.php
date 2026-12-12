@@ -34,23 +34,23 @@ query_posts( $args ); ?>
 		<div class="col-md-8"><?php 
 		if( have_posts() ):
 			while ( have_posts() ) : the_post(); 
-				$series = wp_get_post_terms($post->ID, 'series');
-				$genre = wp_get_post_terms($post->ID, 'genre'); 
-				$post_slug =  get_post_field( 'post_name', $post_id ); ?>
+				$series = try_first_term_name($post->ID, 'series');
+				$genre = try_first_term_name($post->ID, 'genre'); 
+				$post_slug =  $post->post_name; ?>
 				<div class="row">
 					<div class="">
 						<div class="book">
 							<article>
 								<div id="<?php echo $post_slug; ?>"></div>
 								<h2 class="book-title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2><?php 
-								if( the_field('sub_title') ) : ?>
-									<div class="book-subtitle"><?php echo the_field('sub_title'); ?></div><?php 
+								if( get_field('sub_title') ) : ?>
+									<div class="book-subtitle"><?php the_field('sub_title'); ?></div><?php 
 								endif; 
-								if ($series[0]->name) : ?>
+								if ($series) : ?>
 									<div class="book-meta">
-										<div class="book-series"><span class="brown">series:</span>&nbsp;&nbsp;<?php echo $series[0]->name; ?></div>
+										<div class="book-series"><span class="brown">series:</span>&nbsp;&nbsp;<?php echo $series; ?></div>
 										&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-										<div class="book-genre"><span class="brown">genre:</span>&nbsp;&nbsp;<?php echo $genre[0]->name; ?></div>
+										<div class="book-genre"><span class="brown">genre:</span>&nbsp;&nbsp;<?php echo $genre; ?></div>
 									</div><?php 
 								endif; ?>
 								<div class="composition-body"><?php 
@@ -59,16 +59,18 @@ query_posts( $args ); ?>
 								</div>
 							</article>
 							<figure>
-								<a href="<?php the_permalink(); ?>"><img src="<?php echo get_field('front_cover_thumb'); ?>" alt="<?php the_title(); ?>"></a>
+								<a href="<?php the_permalink(); ?>"><img src="<?php echo esc_url( get_field('front_cover_thumb') ); ?>" alt="<?php the_title_attribute(); ?>"></a>
 								<br><br>
+								<?php if ( get_field('amazon_link_url') ) : ?>
 								<div class="buynow-wrapper">
 									<div class="buynow-txt">
 										Purchase on Amazon
 									</div>
 									<div class="buynow-btn">
-										<a href="<?php echo get_field('amazon_link_url'); ?>" target="_blank">BUY NOW</a>
+										<a href="<?php echo esc_url( get_field('amazon_link_url') ); ?>" target="_blank" rel="noopener">BUY NOW</a>
 									</div>
 								</div>
+								<?php endif; ?>
 							</figure>
 						</div>
 						<div class="clearfix"></div>
@@ -77,15 +79,15 @@ query_posts( $args ); ?>
 				</div><?php 
 			endwhile; 
 		endif; 
-		// wp_reset_query(); ?></div>
+		the_posts_pagination(); ?></div>
 		<div class="col-md-2 book-nav">
 			Browse Books
 			<?php 
 				if( have_posts() ):
 					while ( have_posts() ) : the_post(); 
-						$series = wp_get_post_terms($post->ID, 'series');
-						$genre = wp_get_post_terms($post->ID, 'genre'); 
-						$post_slug =  get_post_field( 'post_name', $post_id ); ?>
+						$series = try_first_term_name($post->ID, 'series');
+						$genre = try_first_term_name($post->ID, 'genre'); 
+						$post_slug =  $post->post_name; ?>
 							<div class="book"><p class="book-title"><a href="#<?php echo $post_slug; ?>"><?php the_title(); ?></a></p></div>
 						<?php 
 					endwhile; 

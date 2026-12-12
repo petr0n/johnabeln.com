@@ -1,17 +1,14 @@
-<?php the_post(); ?>
-
 <div class="container">
-	<?php if ( have_posts() ) : ?>
-		<?php
-			// Start the loop.
-			while ( have_posts() ) : the_post(); ?>
 	<section class="article row">
-		<article class="userFormatted col-sm-8">
-			<h1 class="userFormatted-title"><?php the_title(); ?></h1>xx3
-			<?php the_content(); ?>
-		</article>
+		<div class="col-sm-8">
+			<?php while ( have_posts() ) : the_post(); ?>
+				<article class="userFormatted">
+					<h1 class="userFormatted-title"><?php the_title(); ?></h1>
+					<?php the_content(); ?>
+				</article>
 			<?php endwhile;
-			endif; ?>
+			the_posts_pagination(); ?>
+		</div>
 		<?php try_get_sidebar(); ?>
 	</section>
 </div>
