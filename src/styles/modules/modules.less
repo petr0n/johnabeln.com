@@ -1,0 +1,290 @@
+/* =================================================================================
+Styles that apply to all modules
+================================================================================= */
+
+.brown-bg {
+	background-color: @brand-brown;
+}
+.teal-bg {
+	background-color: @brand-teal;
+}
+.cream-bg {
+	background-color: @brand-cream;
+}
+.orange-bg {
+	background-color: @brand-orange;
+}
+.red-bg {
+	background-color: @brand-red;
+}
+.brown {
+	color: @brand-brown;
+}
+.teal {
+	color: @brand-teal;
+}
+.cream {
+	color: @brand-cream;
+}
+.orange {
+	color: @brand-orange;
+}
+.red {
+	color: @brand-red;
+}
+
+/**** headers ****/
+h1,
+h2,
+h3,
+h4,
+h5 {
+
+}
+h2.white {
+	color: white;
+}
+
+
+
+
+/**** utils ****/
+ul.two-cols {
+	width: 100%;
+	padding-left: 0;
+}
+
+ul.two-cols li {
+	width: 45%;
+	margin-right: 2.5%;
+	display: inline-block;	
+}
+.color-bar {
+	width: 100%;
+	height: 10px;
+}
+.color-bar .color {
+	float: left;
+	height: 10px;
+	width: 20%;
+}
+
+/**** books ****/
+#books {
+	background-color: #ddd;
+	background: transparent url('@{img-path}cream-bg.jpg') 0 0;
+}
+#books img {
+	max-width: 80%;
+	-webkit-box-shadow: 5px 5px 7px 2px #333;
+	box-shadow: 5px 5px 7px 2px #333;
+	margin-bottom: 30px;
+}
+.book {
+	h1.book-title { 
+		color: @brand-red;
+		font-size: 4rem;
+		font-weight: 400;
+		padding-top: 15px;
+		// text-shadow: 2px 2px 2px @brand-brown;
+		// text-transform: uppercase;
+	}
+	h2 {
+
+	}
+
+	.book-meta {
+		margin-bottom: 20px;
+		.book-series,
+		.book-genre {
+			font-size: .6em;
+			margin-bottom: .4rem;
+			display: inline-block;
+			text-transform: uppercase;
+			span {
+				font-style: italic;
+				color: @gray-light;
+			}
+			a {
+				color: #666;
+			}
+		}
+	}
+ 
+}
+.book-subtitle {
+	font-size: .8em;
+	// font-style: italic;
+	// text-transform: uppercase;
+	margin-bottom: .7rem;
+}
+
+.book-rows {
+	.book {
+		h2.book-title {
+			margin-bottom: 10px;
+		}
+		.book-subtitle {
+			font-size: 10px;
+			margin-bottom: 10px;
+		}
+	}
+}
+
+
+.books {
+	.book-rows {
+		.row {
+			.clearfix();
+			margin-bottom: 40px;
+			article {
+				float: left;
+				margin-right: 4%;
+				width: 70%;
+			}
+			figure {
+				float: left;
+				width: 24%;
+				img {
+					max-width: 100%;
+				}
+			}
+			.color-bar {
+				margin-top: 40px;
+				height: 1px;
+				.color {
+					height: 1px;
+				}
+			}
+		}
+	}
+}
+
+//*********** BUYNOW ************/
+.buynow-wrapper {
+	border: 1px solid @brand-red;
+	text-align: center;
+	width: 100%;
+	.buynow-txt {
+		color: @brand-red;
+		font-size: 1.1em; 
+		font-weight: 700;
+	}
+	.buynow-btn {
+		background-color: @brand-red;
+		a {
+			color: white;
+			display: block;
+			&:hover {
+				background-color: @brand-orange;
+			}
+		}
+	}
+}
+
+//*********** page titles ************/
+.page-header {
+	.col-md-12 {
+		text-align: center;
+	}
+}
+
+//*********** blog ************/
+.blog {
+	article {
+		display: block;
+		margin-bottom: 50px;
+		overflow: hidden;
+		.article-title {
+			margin-bottom: 20px;
+		}
+		.date {
+			margin-bottom: 15px;
+			color: @gray-dark;
+			font-size: .8em;
+		}
+	}
+	.hr {
+		border-top: 1px solid lightgray;
+		overflow: hidden;
+    width: 100%;
+    clear: both;
+	}
+}
+.single-post {
+	.main {
+		padding-top: 20px;
+		.post-title {
+			margin-bottom: 20px;
+		}
+		.dateline {
+			margin-bottom: 15px;
+			color: @gray-light;
+			font-size: .8em;
+			font-style: italic;
+		}
+		aside.widgetFeed {
+			.widgetFeed-content {
+				margin-bottom: 40px;
+				.widgetFeed-title {
+					color: @brand-red;
+					font-size: 1.2em;
+					margin-bottom: 15px;
+				}
+				.textwidget, a {
+					font-size: .8em;
+				}
+			}
+		}
+	}
+}
+
+
+/**** poetry ****/
+
+.poetry-nav {
+	text-align: center;
+	margin-bottom: 50px;
+	.navigation {
+		margin: 0 auto;
+		.prev,
+		.next {
+			display: inline-block;
+			width: 200px;
+			text-align: center;
+			a {
+				background-color: @brand-cream;
+				border-radius: 3px;
+				color: @brand-brown;
+				display: block;
+				padding: 4px 10px;
+				width: 80%;
+				&:hover {
+					background-color: @brand-orange;
+					color: @brand-red;
+				}
+			}
+		}
+		.next {
+			
+		}
+	}
+}
+
+// Small and larger
+@media screen and (min-width: @screen-sm-min) {}
+
+// Medium and larger
+@media screen and (min-width: @screen-md-min) {}
+
+// Large and larger
+@media screen and (min-width: @screen-lg-min) {}
+
+// X-Small only
+@media screen and (max-width: @screen-xs-max) {}
+
+// Small only
+@media screen and (min-width: @screen-sm-min) and (max-width: @screen-sm-max) {}
+
+// Medium only
+@media screen and (min-width: @screen-md-min) and (max-width: @screen-md-max) {}

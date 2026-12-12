@@ -1,0 +1,153 @@
+/* =================================================================================
+Sections
+================================================================================= */
+
+section {
+	margin: 0 0 70px 0;
+	padding: 10px 0 40px;
+	&.page-header {
+		padding: 20px 0;
+		margin: 0;
+	}
+	&.first {
+		padding-top: 10px;
+	}
+	&.book-page-header {
+		padding: 20px 0;
+		margin: 0;
+		.col-md-3 {
+			img {
+				max-width: 100%;
+			}
+		}
+	}
+	&.shadow {
+		-webkit-box-shadow:inset 0 30px 60px 0 #666;
+		box-shadow:inset 0 30px 60px 0 #666;
+	}
+	&.shadow-dark {
+		-webkit-box-shadow:inset 0 30px 60px 0 #303030;
+		box-shadow:inset 0 30px 60px 0 #303030;
+	}
+	&.cream-tiles {
+		background-color: #ddd;
+		background: transparent url('@{img-path}cream-bg.jpg') 0 0;
+	}
+
+	.section-title {
+		text-align: center;
+		&.align-left {
+			text-align: left;
+		}
+		h2, h3 {
+			margin: 20px 0 30px;
+		}
+	}
+
+	/**** featured book  ****/
+	&#featured-book {
+		padding-top: 0;
+		.ribbon-wrapper {
+			img {
+				max-width: 100%;
+			}
+		}
+		figure {
+			margin-top: 20px;
+			img {
+				max-width: 100%;
+			}
+		}
+		.book {
+			margin-top: 20px;
+		}
+
+		h2.book-title {
+			padding-top: 15px;
+			 a {
+				color: @brand-red;
+				font-size: 4rem;
+				font-weight: 400;
+				// text-shadow: 2px 2px 2px @brand-brown;
+				// text-transform: uppercase;
+			}
+		}
+
+	}
+	
+	/**** blog ****/
+	&#blog {
+		li {
+			 margin-bottom: 20px;
+			.dateline {
+				color: @gray-light;
+				font-size: .7em;
+				font-style: italic;
+				span {
+				}
+			}
+		}
+	}
+
+	/**** about ****/
+	&#about {
+		background-attachment: fixed;
+		background-image: url('@{img-path}books-bg.jpg');
+		background-repeat: no-repeat;
+		background-position: top center;
+		background-size: cover;
+		background-color: #5C4B51;
+		border-top: 1px solid #666;
+		border-bottom: 1px solid #666;
+		h2 {
+			margin-bottom: 30px;
+		}
+		p,div {
+			color: white;
+		}
+		img {
+			float: left;
+			width: 180px;
+			margin-right: 50px;
+			-webkit-box-shadow: 8px 8px 17px 2px #333;
+			box-shadow: 8px 8px 17px 2px #333;
+		}
+	}
+	/**** quote ****/
+	&#quote-section {
+		.quote {
+			text-align: center;
+			.quote-copy {
+				color: @brand-orange;
+				display: block;
+				font-size: 2em;
+				font-weight: 700;
+				padding: 34px 70px 0;
+				position: relative;
+				p {
+					line-height: 1.3em;
+					font-style: italic;
+				}
+				&::before {
+					content: url('@{img-path}quote-start.png');
+					position: absolute;
+					top: 0;
+					left: -110px;
+					width: 102px;
+					z-index: -1;
+				}
+				&::after {
+					content: url('@{img-path}quote-end.png');
+					position: absolute;
+					bottom: -40px;
+					right: -110px;
+					z-index: -1;
+				}
+			}
+			.quote-byline {
+				font-size: 1.4em;
+			}
+		}
+
+	}
+}
