@@ -19,18 +19,7 @@ query_posts( $args ); ?>
 			</div>
 		</div>
 	</section><?php 
-	$ctr = 1;
-	if (get_field('content_sections')) :
-		while(has_sub_field('content_sections')) :
-			// var_dump(get_row_layout());
-			$section_class = $ctr == 1 ? 'first' : '';
-			$params = array(
-				'ctr' => $ctr,
-				'section_class' => $section_class);
-			try_get_template_part('partials', get_row_layout(), true, $params);
-			$ctr++;
-		endwhile;
-	endif; ?>
+	try_render_sections(); ?>
 	<section class="book-rows"><?php /* */
 		if( have_posts() ):
 			while ( have_posts() ) : the_post(); 
@@ -58,10 +47,10 @@ query_posts( $args ); ?>
 										endif; ?>
 									</div><?php 
 								endif; 
-								?>
-									<div class="composition-body"><?php 
-									echo the_field('home_page_snippet'); ?>
-								</div>
+								
+								if ( get_field('home_page_snippet') ) : ?>
+									<div class="composition-body"><?php the_field('home_page_snippet'); ?></div><?php
+								endif; ?>
 							</article>
 						</div>
 						<div class="clearfix"></div>

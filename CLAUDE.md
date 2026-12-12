@@ -41,14 +41,15 @@ Every push to `main` deploys to GoDaddy Managed WordPress via `.github/workflows
 
 **Content model.** Custom post types `book`, `poem`, `story` (`types/`); taxonomies `genre` and `series` on `book` (`taxonomies/`). Listing pages are page templates matched by slug (`page-books.php`, `page-poems.php`, `page-stories.php`, `page-blog.php`) that run their own `query_posts`.
 
-**ACF Pro flexible content drives page bodies.** ACF Pro is a required plugin; field groups are defined in the WP admin/database, not in code. Templates loop a flexible-content field and render each row with `try_get_template_part('partials', get_row_layout(), true, $params)`, which resolves to `partials/{layout_name}.php`; so an ACF layout name must match a partial filename, and the partial reads `$params['section_class']` / `$params['ctr']` plus `get_sub_field()`.
+**ACF Pro flexible content drives page bodies.** ACF Pro is a required plugin; field groups live in the WP admin/database, not in code (there is no `acf-json`). There are two groups:
 
-- Two different field names are in use: `content_sections` (`front-page.php`, `page.php`, `page-poems.php`) and `page_sections` (`page-books.php`, `page-stories.php`, `single-book.php`).
-- `front-page.php` is the exception: it renders its layouts inline in a long `if/elseif` on `get_row_layout()` instead of using partials.
-- Book fields used across templates: `front_cover_thumb`, `sub_title`, `book_page_content`, `home_page_snippet`, `amazon_link_url`.
+- "Page Sections", attached to Pages only: one flexible content field `content_sections` with layouts `featured_book_section`, `narrow_column_section`, `content_section`, `quote_section`, `recent_blog_posts`, `horizontal_blocks`, `side_by_side_content`.
+- "Books", attached to the `book` post type only: `sub_title`, `home_page_snippet`, `front_cover_thumb` (image, returns URL), `amazon_link_url`, `book_page_content`. Poems and stories do not have these fields, so the poem/story templates only print them when set.
+
+Page templates call `try_render_sections()` (`includes/try-misc-functions.php`), which renders each row with `partials/{layout_name}.php`; the partial reads `$params['section_class']` / `$params['ctr']` plus `get_sub_field()`. A layout with no matching partial renders nothing. `front-page.php` is the exception: it renders its layouts inline in a long `if/elseif`, and `featured_book_section`, `recent_blog_posts` and `horizontal_blocks` exist only there. `page-blog.php` does not render sections at all. `section_style` is a single select (`none` / `cream-tiles`); pass it through `try_class_list()`.
 
 **Scroll animations.** Markup opts in with `nvs-animation-type="fadeInUp"` and `nvs-animation-delay` attributes; `scripts/animate.js` adds the matching animate.css classes when the element scrolls into view.
 
 **Styles.** LESS with Bootstrap 3 partials imported selectively in `src/app.less` (the only style entry) (grid, type, navbar, utilities: not forms or components). Theme styles live in `src/styles/` (`variables.less`, `mixins.less`, `global.less`, `modules/*.less`).
 
-**Conventions.** Theme functions are prefixed `try_`. `page.php` hardcodes page ID `7` as the poetry parent for prev/next navigation.
+**Conventions.** Theme functions are prefixed `try_`.

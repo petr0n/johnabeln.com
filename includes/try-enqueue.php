@@ -16,8 +16,6 @@ function try_load_scripts() {
 	// Theme Script
 	wp_enqueue_script('main', get_template_directory_uri() . '/dist/scripts/app.js', array(), filemtime(get_template_directory() . '/dist/scripts/app.js'), true);
 
-	// WordPress Scripts
-	if( is_singular() && get_option('thread_comments') ) wp_enqueue_script('comment-reply');
 
 }
 add_action('wp_enqueue_scripts', 'try_load_scripts');
