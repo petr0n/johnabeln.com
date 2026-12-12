@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Custom WordPress theme for JohnAbeln.com (author site: books, poems, stories, blog). This directory is the theme only; the WordPress install is three levels up (`../../../wp-config.php`). There is no git repo, no tests, and no linter.
+Custom WordPress theme for JohnAbeln.com (author site: books, poems, stories, blog). This directory is the theme only; the WordPress install is three levels up (`../../../wp-config.php`). There are no tests and no linter. The git remote is `origin` on GitHub (public repo).
 
 ## Build
 
@@ -18,17 +18,21 @@ Constraints baked into `vite.config.js` (keep them):
 - `emptyOutDir: false`: files in this tree carry a macOS `deny delete` ACL, so Vite cannot empty `dist/`; it overwrites in place. The same ACL blocks `rm` on existing files.
 - LESS `math: 'always'`: Bootstrap 3 LESS needs pre-Less-4 division.
 
-JS is ES modules with jQuery 1.x from npm. `scripts/jquery-global.js` sets `window.$`/`window.jQuery` and must be imported before `scripts/vendor/bootstrap.bundle.min.js` (Bootstrap 4 beta JS, expects a global `$`); import jQuery through that file, not from `'jquery'` directly. `scripts/util.js`, `ui.js`, `responsive.js` are unused CommonJS leftovers. `src/app.js` and `src/styles/app.less` are dead files (undeletable because of the ACL).
+JS is ES modules with jQuery 1.x from npm. `scripts/jquery-global.js` sets `window.$`/`window.jQuery` and must be imported before `scripts/vendor/bootstrap.bundle.min.js` (Bootstrap 4 beta JS, expects a global `$`); import jQuery through that file, not from `'jquery'` directly.
 
 Image URLs in LESS use the absolute `@img-path` (`/wp-content/themes/johns-theme/images/`); Vite prints a harmless "didn't resolve at build time" warning for each.
 
 There is no local WordPress: `wp-config.php` points at the remote hosted database, and the local `php` CLI is broken (missing icu4c), so PHP changes cannot be linted or run here.
 
+## Deploy
+
+`.github/workflows/deploy.yml` deploys to GoDaddy Managed WordPress with GoDaddy's `gd-wordpress-deployer` action (rsync over SSH, WordPress health check with automatic rollback). It is manual (`workflow_dispatch`) and copies only runtime files (`*.php`, `style.css`, `screenshot.png`, `dist`, `images`, `includes`, `partials`, `taxonomies`, `types`) into `wp-content/themes/johns-theme` on the server. Because `dist/` is deployed as committed, run `npm run build` and commit `dist/` before deploying. A new top-level runtime folder must be added to the `cp` list in the workflow. The deploy key is the `PRIVATE_KEY` repository secret.
+
 ## Architecture
 
 **Theme wrapper (Roots-style).** `includes/try-wrapper.php` hooks `template_include` so every request renders `wrapper.php`, which outputs `partials/head`, `partials/header`, then calls `try_get_template()` to include the template WordPress actually selected (`page.php`, `single-book.php`, ...), then `partials/footer`. Consequently page templates contain only the `<main>` body: never call `get_header()`/`get_footer()` in them.
 
-**Auto-includes.** `functions.php` globs `taxonomies/*.php`, `types/*.php`, and `includes/*.php` and includes every file whose name does **not** start with `_`. Underscore-prefixed files are disabled boilerplate; rename to enable. New post types/taxonomies/hooks need only a new file in the right folder.
+**Auto-includes.** `functions.php` globs `taxonomies/*.php`, `types/*.php`, and `includes/*.php` and includes every file whose name does **not** start with `_`. Prefix a file with `_` to disable it without deleting it. New post types/taxonomies/hooks need only a new file in the right folder.
 
 **Content model.** Custom post types `book`, `poem`, `story` (`types/`); taxonomies `genre` and `series` on `book` (`taxonomies/`). Listing pages are page templates matched by slug (`page-books.php`, `page-poems.php`, `page-stories.php`, `page-blog.php`) that run their own `query_posts`.
 
@@ -40,6 +44,6 @@ There is no local WordPress: `wp-config.php` points at the remote hosted databas
 
 **Scroll animations.** Markup opts in with `nvs-animation-type="fadeInUp"` and `nvs-animation-delay` attributes; `scripts/animate.js` adds the matching animate.css classes when the element scrolls into view.
 
-**Styles.** LESS with Bootstrap 3 partials imported selectively in `src/app.less` (the only style entry) (grid, type, navbar, utilities: not forms or components). Theme styles live in `src/styles/` (`variables.less`, `mixins.less`, `global.less`, `modules/*.less`). `src/styles/bootstrap/` (Bootstrap 4 SCSS) is unused.
+**Styles.** LESS with Bootstrap 3 partials imported selectively in `src/app.less` (the only style entry) (grid, type, navbar, utilities: not forms or components). Theme styles live in `src/styles/` (`variables.less`, `mixins.less`, `global.less`, `modules/*.less`).
 
 **Conventions.** Theme functions are prefixed `try_`. `page.php` hardcodes page ID `7` as the poetry parent for prev/next navigation.

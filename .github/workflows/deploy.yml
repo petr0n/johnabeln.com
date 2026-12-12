@@ -1,0 +1,43 @@
+name: Deploy theme to GoDaddy
+
+# Manual only for now: run it from the Actions tab.
+# Add a `push: branches: [main]` trigger once a manual deploy has been verified.
+on:
+  workflow_dispatch:
+    inputs:
+      cleanup_deleted_files:
+        description: 'Delete files in the server theme folder that are not in this repo?'
+        type: choice
+        default: 'no'
+        options: ['no', 'yes']
+
+permissions:
+  contents: read
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Ship only what WordPress needs; dist/ is committed, so there is no build step.
+      # A new top-level runtime folder must be added to this list.
+      - name: Stage runtime theme files
+        run: |
+          mkdir deploy
+          cp -R *.php style.css screenshot.png dist images includes partials taxonomies types deploy/
+
+      - name: Deploy via GoDaddy action
+        # v1, pinned to its commit because the action receives the deploy key
+        uses: godaddy-wordpress/gd-wordpress-deployer@201e88ca53d5c0a5395259e94fb1ecded143678b
+        with:
+          remote_host: johnabeln.com
+          ssh_user: git_deployer_909a8c18eb_1053271
+          ssh_private_key: ${{ secrets.PRIVATE_KEY }}
+          source_path: deploy
+          # Relative to the WordPress root on the server
+          deployment_dest: wp-content/themes/johns-theme
+          cleanup_deleted_files: ${{ inputs.cleanup_deleted_files }}
+          enable_health_check: 'yes'
