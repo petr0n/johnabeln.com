@@ -1,15 +1,10 @@
 name: Deploy theme to GoDaddy
 
-# Manual only for now: run it from the Actions tab.
-# Add a `push: branches: [main]` trigger once a manual deploy has been verified.
+# Deploys on every push to main; can also be run by hand from the Actions tab.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      cleanup_deleted_files:
-        description: 'Delete files in the server theme folder that are not in this repo?'
-        type: choice
-        default: 'no'
-        options: ['no', 'yes']
 
 permissions:
   contents: read
@@ -24,10 +19,14 @@ jobs:
 
       # Ship only what WordPress needs; dist/ is committed, so there is no build step.
       # A new top-level runtime folder must be added to this list.
+      #
+      # Files are staged one level down (deploy/johns-theme/) and deployed into
+      # wp-content/themes because the action never uploads an index.php that sits
+      # at the top of the source folder (its ignore list is written for the WordPress root).
       - name: Stage runtime theme files
         run: |
-          mkdir deploy
-          cp -R *.php style.css screenshot.png dist images includes partials taxonomies types deploy/
+          mkdir -p deploy/johns-theme
+          cp -R *.php style.css screenshot.png dist images includes partials taxonomies types deploy/johns-theme/
 
       - name: Deploy via GoDaddy action
         # v1, pinned to its commit because the action receives the deploy key
@@ -39,6 +38,8 @@ jobs:
           ssh_private_key: ${{ secrets.PRIVATE_KEY }}
           source_path: deploy
           # Relative to the WordPress root on the server
-          deployment_dest: wp-content/themes/johns-theme
-          cleanup_deleted_files: ${{ inputs.cleanup_deleted_files }}
+          deployment_dest: wp-content/themes
+          # Must stay "no": the destination is the shared themes folder, so "yes"
+          # would delete every other theme on the server. Remove stale files by hand.
+          cleanup_deleted_files: 'no'
           enable_health_check: 'yes'

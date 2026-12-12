@@ -26,7 +26,12 @@ There is no local WordPress: `wp-config.php` points at the remote hosted databas
 
 ## Deploy
 
-`.github/workflows/deploy.yml` deploys to GoDaddy Managed WordPress with GoDaddy's `gd-wordpress-deployer` action (rsync over SSH, WordPress health check with automatic rollback). It is manual (`workflow_dispatch`) and copies only runtime files (`*.php`, `style.css`, `screenshot.png`, `dist`, `images`, `includes`, `partials`, `taxonomies`, `types`) into `wp-content/themes/johns-theme` on the server. Because `dist/` is deployed as committed, run `npm run build` and commit `dist/` before deploying. A new top-level runtime folder must be added to the `cp` list in the workflow. The deploy key is the `PRIVATE_KEY` repository secret.
+Every push to `main` deploys to GoDaddy Managed WordPress via `.github/workflows/deploy.yml` (also runnable by hand from the Actions tab). It uses GoDaddy's `gd-wordpress-deployer` action: rsync over SSH, changed files only. **Pushing to `main` changes the live site.**
+
+- `dist/` is deployed as committed: run `npm run build` and commit `dist/` before pushing JS/LESS changes.
+- Only runtime files ship (`*.php`, `style.css`, `screenshot.png`, `dist`, `images`, `includes`, `partials`, `taxonomies`, `types`); a new top-level runtime folder must be added to the `cp` list in the workflow.
+- Files are staged under `deploy/johns-theme/` and deployed into `wp-content/themes`, because the action's ignore list skips a top-level `index.php`. For the same reason `cleanup_deleted_files` must stay `'no'` (it would delete other themes), so a file deleted from the repo stays on the server until removed by hand. Leftover `includes/*.php`, `types/*.php` or `taxonomies/*.php` files there are still auto-included by `functions.php`.
+- The deploy key is the `PRIVATE_KEY` repository secret; the SSH host is the `*.ssh.myftpupload.com` name, not the public domain.
 
 ## Architecture
 
