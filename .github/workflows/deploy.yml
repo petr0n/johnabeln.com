@@ -20,7 +20,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # Ship only what WordPress needs; dist/ is committed, so there is no build step.
       # A new top-level runtime folder must be added to this list.
@@ -33,7 +33,8 @@ jobs:
         # v1, pinned to its commit because the action receives the deploy key
         uses: godaddy-wordpress/gd-wordpress-deployer@201e88ca53d5c0a5395259e94fb1ecded143678b
         with:
-          remote_host: johnabeln.com
+          # The site's SSH host from GoDaddy's SSH/SFTP settings; the public domain does not accept SSH
+          remote_host: 1053271.us31.ssh.myftpupload.com
           ssh_user: git_deployer_909a8c18eb_1053271
           ssh_private_key: ${{ secrets.PRIVATE_KEY }}
           source_path: deploy
